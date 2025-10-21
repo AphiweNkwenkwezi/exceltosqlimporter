@@ -1,0 +1,5 @@
+# All build files
+**/debug/
+**/release/
+**/obj/
+**/.vs/
