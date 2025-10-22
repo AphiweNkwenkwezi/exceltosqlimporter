@@ -1,4 +1,5 @@
 ﻿using ExcelDataReader;
+using ExcelToSqlImporter.Extensions;
 using ExcelToSqlImporter.Models;
 using ExcelToSqlImporter.Services.Interfaces;
 using System.Data;
@@ -24,17 +25,9 @@ namespace ExcelToSqlImporter.Services
             {
                 foreach (DataRow row in sheet.Rows)
                 {
-                    visits.Add(new SchoolVisit
-                    {
-                        Emis = row["emis"]?.ToString(),
-                        Cmc = row["cmc"]?.ToString(),
-                        District = row["district"]?.ToString(),
-                        TicketNumber = row["Ticket number"]?.ToString(),
-                        CreatedDate = DateTime.TryParse(row["Created Date"]?.ToString(), out var cd) ? cd : null,
-                        CreatedTime = GetTimeValue(row["Created Time"]),
-                        Category = row["Category"]?.ToString(),
-                        Subcategory = row["Subcategory"]?.ToString()
-                    });
+                    var visit = row.ToSchoolVisit();
+                    if (visit != null)
+                        visits.Add(visit);
                 }
             }
 
